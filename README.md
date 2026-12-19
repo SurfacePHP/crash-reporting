@@ -19,3 +19,8 @@ Run `composer test` for the PHP bridge contract. Native behavior requires a devi
 ## Additional platforms
 
 iOS: use the platform-bridges SDK. Build `ios/Bridge.swift` in a Swift 5 iOS dynamic framework target named `SurfaceReporting`. Link Sentry Cocoa 8. Upload matching dSYMs for symbolication. Call enable only after consent on each launch. Embed and sign the framework and dependencies under Frameworks before signing the app. Device testing required.
+
+
+## Desktop support
+
+Desktop supports opt-in handled PHP exception reporting using the Sentry HTTPS Store endpoint. Sends type, basename and line only. No native crash or signal interception, offline queue or screenshots. Requires a Sentry deployment accepting Store events.

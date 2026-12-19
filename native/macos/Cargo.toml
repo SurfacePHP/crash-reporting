@@ -1,0 +1,15 @@
+[package]
+name="surface-plugin-crash-reporting-macos"
+version="0.1.0"
+edition="2021"
+license="MIT"
+
+[lib]
+name="surface_plugin_crash_reporting"
+crate-type=["cdylib"]
+path="lib.rs"
+
+[dependencies]
+serde_json="1"
+ureq={version="3.6",default-features=false,features=["native-tls"]}
+uuid={version="1",features=["v4"]}
