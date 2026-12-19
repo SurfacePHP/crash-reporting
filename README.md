@@ -14,3 +14,8 @@ Call enable only after consent, once per launch. Wait for completion before capt
 
 Run `composer test` for the PHP bridge contract. Native behavior requires a device.
  Regenerate the manifest AAR with `python3 bin/manifest` after editing XML.
+
+
+## Additional platforms
+
+iOS: use the platform-bridges SDK. Build `ios/Bridge.swift` in a Swift 5 iOS dynamic framework target named `SurfaceReporting`. Link Sentry Cocoa 8. Upload matching dSYMs for symbolication. Call enable only after consent on each launch. Embed and sign the framework and dependencies under Frameworks before signing the app. Device testing required.
