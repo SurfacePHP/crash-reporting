@@ -32,7 +32,9 @@ public final class CrashReporting implements SurfacePlugin {
                         options.setEnableNdk(true);
                         options.setAttachScreenshot(false);
                         options.setAttachViewHierarchy(false);
-                        options.setMaxBreadcrumbs(0);
+                        // Sentry 8.16 can crash in sentry_add_breadcrumb with a zero-sized
+                        // native queue. Drop breadcrumbs before the NDK observer sees them.
+                        options.setBeforeBreadcrumb((breadcrumb, hint) -> null);
                     });
                     break;
                 case "disable": Sentry.close(); break;
