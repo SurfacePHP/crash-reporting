@@ -1,7 +1,18 @@
-# CrashReporting
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Crash Reporting" width="100%"></a>
+</p>
 
-Opt-in Sentry Android reporting for JVM, NDK and handled PHP exceptions. Private development package, `composer require surfacephp/crash-reporting:dev-main`
-after registering this repository as a Composer VCS source. Rebuild the native app.
+<p align="center"><strong>Opt-in Sentry reporting on Android and iOS for native crashes and handled PHP exceptions</strong></p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/surfacephp/crash-reporting"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/crash-reporting?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center"><a href="LICENSE">MIT</a> · <a href="https://opencollective.com/surfacephp">Sponsor SurfacePHP</a></p>
+
+Opt-in Sentry Android reporting for JVM, NDK and handled PHP exceptions.
+
+Install with `composer require surfacephp/crash-reporting`. Rebuild the native app.
 
 ```php
 use Surface\CrashReporting\CrashReporting;

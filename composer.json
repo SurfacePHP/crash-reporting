@@ -1,6 +1,7 @@
 {
     "name": "surfacephp/crash-reporting",
     "description": "Opt-in Sentry reporting on Android and iOS for native crashes and handled PHP exceptions",
+    "type": "library",
     "license": "MIT",
     "require": {
         "php": "^8.4",
