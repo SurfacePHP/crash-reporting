@@ -12,7 +12,10 @@ final class CrashReporting
 {
     public static function enable(string $dsn): NativeRequest
     {
-        if (!preg_match('~\Ahttps://[a-zA-Z0-9]+@[a-zA-Z0-9.-]+/[0-9]+\z~', $dsn)) {
+        if (strlen($dsn) > 2048
+            || !preg_match('~\Ahttps://[a-zA-Z0-9]+@([a-zA-Z0-9.-]{1,253})(?::([1-9][0-9]{0,4}))?/[0-9]+\z~', $dsn, $parts)
+            || (int) ($parts[2] ?? 443) > 65535 || str_ends_with($parts[1], '.')
+            || !filter_var($parts[1], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
             throw new InvalidArgumentException('Expected a public HTTPS Sentry DSN.');
         }
         return Native::request('crash_reporting', 'enable', compact('dsn'));

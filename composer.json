@@ -15,6 +15,7 @@
     "extra": {
         "surfacephp": {
             "plugin": "crash_reporting",
+            "desktopSettings": ["ca"],
             "android": {
                 "class": "dev.surfacephp.plugins.crashreporting.CrashReporting",
                 "sources": "android",
